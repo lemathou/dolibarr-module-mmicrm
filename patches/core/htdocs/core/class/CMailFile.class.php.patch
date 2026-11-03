@@ -1,0 +1,21 @@
+diff --git a/htdocs/core/class/CMailFile.class.php b/htdocs/core/class/CMailFile.class.php
+index 0041b37e067..f00c51a5cfc 100644
+--- a/htdocs/core/class/CMailFile.class.php
++++ b/htdocs/core/class/CMailFile.class.php
+@@ -46,6 +46,7 @@ class CMailFile
+ 	public $sendcontext;
+ 	public $sendmode;
+ 	public $sendsetup;
++	public $sendoptions = [];
+ 
+ 	/**
+ 	 * @var string Subject of email
+@@ -1066,8 +1067,6 @@ class CMailFile
+ 					$loginpass = getDolGlobalString($keyforsmtppw);
+ 					$this->smtps->setPW($loginpass);
+ 				}
+-				// Authentication method of the send context (MAIN_MAIL_SMTPS_AUTH_TYPE_xxx when the context has its own setup)
+-				$this->smtps->setAuthType(getDolGlobalString($keyforsmtpauthtype));
+ 
+ 				if (getDolGlobalString($keyforsmtpauthtype) === "XOAUTH2") {
+ 					require_once DOL_DOCUMENT_ROOT.'/core/lib/oauth.lib.php'; // define $supportedoauth2array
